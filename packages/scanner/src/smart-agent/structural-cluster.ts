@@ -9,6 +9,8 @@
  * Pipeline: raw HTML → tag-path set → MinHash signature → cluster comparison
  */
 
+import { stripNonContent } from '../util/html.ts'
+
 // MARK: - Constants
 
 const K = 64 // MinHash signature length
@@ -62,10 +64,7 @@ function fnv1aSeeded(seed: number, str: string): number {
  *  5. Never throw — a bad parse yields fewer paths, not an error.
  */
 function extractTagPaths(html: string): Set<string> {
-  const stripped = html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
+  const stripped = stripNonContent(html, '')
 
   // Group 1: '/' for closing tags
   // Group 2: tag name

@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Probed the homepage as eight AI crawler user agents instead of GPTBot alone (score version 2026.10.1).
 - Tracked the Turborepo agent guidance in AGENTS.md and excluded it from the formatter.
 
+### Fixed
+
+- Fixed script, style and comment stripping in the scanner so end tags with whitespace and nested fragments no longer leak markup.
+
 ### Security
 
 - Updated Next.js to 16.4.6, DOMPurify to 3.4.18, undici to 7.30.2 and zod to 4.6.7 to clear the audit advisories, and ignored the unpatched picomatch advisory in CI.
