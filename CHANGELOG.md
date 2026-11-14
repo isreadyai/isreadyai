@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Replaced the homepage checks-performed counter with live stats from each site's latest on-demand scan and added a grade-band explainer.
 - Probed the homepage as eight AI crawler user agents instead of GPTBot alone (score version 2026.10.1).
+- Tracked the Turborepo agent guidance in AGENTS.md and excluded it from the formatter.
 
 ### Security
 
