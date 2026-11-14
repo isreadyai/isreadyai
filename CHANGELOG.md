@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced the homepage checks-performed counter with live stats from each site's latest on-demand scan and added a grade-band explainer.
 - Probed the homepage as eight AI crawler user agents instead of GPTBot alone (score version 2026.10.1).
 
+### Security
+
+- Updated Next.js to 16.4.6, DOMPurify to 3.4.18, undici to 7.30.2 and zod to 4.6.7 to clear the audit advisories, and ignored the unpatched picomatch advisory in CI.
+
 ## [1.2.0] - 2026-10-08
 
 ### Added
