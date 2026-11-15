@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed script, style and comment stripping in the scanner so end tags with whitespace and nested fragments no longer leak markup.
+- Fixed the weekly report reaching members who switched alerts off in another workspace.
 
 ### Security
 
