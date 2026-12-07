@@ -8,10 +8,9 @@ import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { dayjs } from '@/lib/dayjs'
 import { textForScore } from '@/lib/grade'
-import { organizationNode } from '@/lib/json-ld'
+import { researchDatasetNode } from '@/lib/json-ld'
 import { topGaps } from '@/lib/research'
 import { CORPUS_MIN_SITES, loadCorpusStats } from '@/lib/scan-corpus'
-import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 3600
 
@@ -36,17 +35,13 @@ export default async function ResearchPage() {
     <>
       {stats !== null ? (
         <JsonLdScript
-          data={{
-            '@context': 'https://schema.org',
-            '@type': 'Dataset',
+          data={researchDatasetNode({
             name: t('datasetName'),
             description: t('datasetDescription', { sites: stats.sites }),
-            url: `${SITE_URL}/research`,
-            creator: { '@id': organizationNode()['@id'] },
-            temporalCoverage: `${stats.from}/${stats.to}`,
-            isAccessibleForFree: true,
+            from: stats.from,
+            to: stats.to,
             variableMeasured: [t('variable1'), t('variable2'), t('variable3'), t('variable4')],
-          }}
+          })}
         />
       ) : null}
       <SiteHeader />

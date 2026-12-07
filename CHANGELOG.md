@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Kept advertising consent off, honored analytics opt-outs during server-side attribution, and corrected the privacy notice.
+- Completed the Research page's Dataset markup with a typed creator and the site's usage terms.
+
 - Kept the staged CLI README on disk until after npm publish so the registry stores it for npmjs.com.
 
 ## [1.1.3] - 2026-09-01

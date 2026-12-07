@@ -5,7 +5,7 @@ import type { LegalContent } from '@/components/legal-page'
 
 export const privacyContent: LegalContent = {
   title: 'Privacy Policy',
-  updated: '17 June 2026',
+  updated: '7 December 2026',
   intro: [
     'This Privacy Policy explains how isready.ai ("isready.ai", "we", "us") collects, uses, and protects personal data when you use our website, dashboard, API, CLI, and related services (together, the "Service").',
     'isready.ai is operated by Smart Squad S.r.l., the same company behind Inksquad. We are committed to handling your data lawfully, transparently, and in line with the EU General Data Protection Regulation (GDPR).',
@@ -47,6 +47,7 @@ export const privacyContent: LegalContent = {
         'To process subscriptions, payments, renewals, and cancellations through Stripe.',
         'To enforce plan entitlements, quotas, and fair-use limits.',
         'To send transactional emails such as scan reports, monitoring alerts, and team invitations.',
+        'To measure visits and sign-ups and understand how visitors find isready.ai when they allow analytics.',
         'To secure the Service, prevent abuse, and protect against fraud, scanning of unauthorized targets, and server-side request forgery (SSRF).',
         'To comply with our legal obligations.',
       ],
@@ -58,7 +59,7 @@ export const privacyContent: LegalContent = {
         'Performance of a contract (Art. 6(1)(b)) — to deliver the Service you have requested and signed up for, including running scans, chat, and billing.',
         'Legitimate interests (Art. 6(1)(f)) — to secure the Service, prevent abuse, meter usage, and improve reliability, balanced against your rights and freedoms.',
         'Legal obligation (Art. 6(1)(c)) — to retain billing records and comply with applicable law.',
-        'Consent (Art. 6(1)(a)) — where we ask for it, for example for optional communications; you can withdraw consent at any time.',
+        'Consent (Art. 6(1)(a)) applies to optional analytics and communications. You can withdraw consent at any time.',
       ],
     },
     {
@@ -96,6 +97,16 @@ export const privacyContent: LegalContent = {
         {
           text: '{GitHub} — OAuth sign-in and the isready.ai GitHub Action.',
           links: [{ label: 'GitHub', href: 'https://github.com' }],
+        },
+        {
+          text: '{Google Analytics} and {DataFast} measure how people use our website.',
+          links: [
+            {
+              label: 'Google Analytics',
+              href: 'https://policies.google.com/technologies/partner-sites',
+            },
+            { label: 'DataFast', href: 'https://datafa.st/privacy-policy' },
+          ],
         },
       ],
     },
@@ -157,9 +168,11 @@ export const privacyContent: LegalContent = {
       ],
     },
     {
-      heading: '11. Cookies and Essential Storage',
+      heading: '11. Cookies and Analytics',
       paragraphs: [
-        'isready.ai uses only the cookies and local storage strictly necessary to operate the Service — primarily to keep you signed in and to maintain your session and preferences. We do not use advertising cookies or sell your data. If we introduce any non-essential or analytics cookies in the future, we will ask for your consent where required.',
+        'Essential cookies and local storage keep you signed in and remember your preferences.',
+        'If you accept analytics, Google Analytics and DataFast use cookies to measure visits and help us attribute sign-ups and subscriptions. Google tags may send limited signals without analytics cookies before you choose or after you reject. Advertising consent stays off.',
+        'To change your choice, open Cookie preferences in the footer. You can use isready.ai with analytics cookies turned off.',
       ],
     },
     {
