@@ -2,6 +2,7 @@ import { isScanReport } from '@isreadyai/scanner'
 import { createServiceClient, isSupabaseConfigured } from '@isreadyai/supabase'
 import { isAuthorizedCron } from '@/lib/cron-auth'
 import { sendWeeklyReportEmail } from '@/lib/email-monitoring'
+import { weeklyRecipients } from '@/lib/weekly-report'
 
 // MARK: - GET /api/cron/weekly-report — weekly per-site report emails
 //
@@ -57,6 +58,10 @@ export async function GET(request: Request): Promise<Response> {
     }
 
     const recipients = await weeklyRecipients(client, site.workspace_id)
+    // Preferences are unreadable, so send nothing and leave last_weekly_report_at unset so the next run retries.
+    if (recipients === null) {
+      continue
+    }
     for (const email of recipients) {
       await sendWeeklyReportEmail(email, scanRow.report, scanRow.id, site.host).catch(() => false)
     }
@@ -68,47 +73,4 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   return Response.json({ sent })
-}
-
-// MARK: - internal
-
-type TServiceClient = Awaited<ReturnType<typeof createServiceClient>>
-
-/**
- * Active workspace members who haven't opted out — a notification_preferences
- * row with email=false or digest='off' (global '*' or 'weekly_report' event)
- * excludes them. An absent row means defaults, so silence is consent.
- */
-async function weeklyRecipients(client: TServiceClient, workspaceId: string): Promise<string[]> {
-  const { data: members } = await client
-    .from('workspace_members')
-    .select('user_id')
-    .eq('workspace_id', workspaceId)
-    .eq('status', 'active')
-  const userIds = (members ?? []).map((m) => m.user_id)
-  if (userIds.length === 0) {
-    return []
-  }
-
-  const { data: prefs } = await client
-    .from('notification_preferences')
-    .select('user_id, email, digest')
-    .eq('workspace_id', workspaceId)
-    .in('user_id', userIds)
-    .in('event_type', ['*', 'weekly_report'])
-  const optedOut = new Set<string>()
-  for (const pref of prefs ?? []) {
-    if (pref.email === false || pref.digest === 'off') {
-      optedOut.add(pref.user_id)
-    }
-  }
-
-  const { data: profiles } = await client.from('profiles').select('id, email').in('id', userIds)
-  const emails: string[] = []
-  for (const profile of profiles ?? []) {
-    if (!optedOut.has(profile.id) && profile.email !== null && profile.email !== '') {
-      emails.push(profile.email)
-    }
-  }
-  return emails
 }

@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
       { source: '/terms', destination: '/terms-and-conditions', permanent: true },
       // Invite pages moved out of the gated /dashboard group; keep old email links working.
       { source: '/dashboard/invite/:token', destination: '/invite/:token', permanent: false },
-      // www is NXDOMAIN until Cloudflare has the CNAME. Once it resolves, one hop to the apex.
+      // Keep the origin's canonical redirect as a fallback to the edge rule.
       {
         source: '/:path*',
         has: [{ type: 'host', value: WWW_HOST }],

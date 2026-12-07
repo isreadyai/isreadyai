@@ -31,9 +31,10 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Audit dependencies
-        # Fail on any new moderate+ advisory; the one accepted advisory (uuid via
-        # the dev-only `exits` tool, not reachable in our usage) is ignored by id.
-        run: bun audit --audit-level=moderate --ignore=GHSA-w5hq-g745-h8pq
+        # Fail on any new moderate+ advisory. Two accepted advisories are ignored by id:
+        # uuid (via the dev-only `exits` tool, not reachable in our usage) and picomatch
+        # (via next-intl's file watcher; no patched release exists yet, remove once one ships).
+        run: bun audit --audit-level=moderate --ignore=GHSA-w5hq-g745-h8pq --ignore=GHSA-fc5q-39xc-vjpf
 
       - name: Forbidden / secret-bearing files
         # Block committing real env files (except *.env.example), private keys,

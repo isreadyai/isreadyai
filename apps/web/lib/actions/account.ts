@@ -3,17 +3,20 @@
 import { createServiceClient } from '@isreadyai/supabase'
 import { revalidatePath } from 'next/cache'
 import type { TActionResult } from '@/lib/action-result'
+import { readAlertChannels } from '@/lib/alert-preferences'
 import { getStripe, isStripeConfigured } from '@/lib/stripe'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { getActiveWorkspaceId } from '@/lib/workspace'
 
 // MARK: - Account & security server actions
 
-// A single catch-all event_type row models the global "alerts on/off" switch;
-// the alert engine (cron) checks it before inserting a notification.
+/**
+ * One '*' row per workspace, all written together; the alert engine reads the
+ * folded result across workspaces.
+ */
 const ALL_EVENTS = '*'
 
-/** Global alerts switch: toggles in-app + email delivery for every event type. */
+/** Account-wide alerts switch: writes every workspace '*' row for the signed-in user. */
 export async function setAlertsEnabled(enabled: boolean): Promise<TActionResult> {
   const session = await createServerSupabaseClient()
   const {
@@ -27,6 +30,14 @@ export async function setAlertsEnabled(enabled: boolean): Promise<TActionResult>
     return { ok: false, error: 'no_workspace' }
   }
   const service = await createServiceClient()
+  const { error: updateError } = await service
+    .from('notification_preferences')
+    .update({ in_app: enabled, email: enabled })
+    .eq('user_id', user.id)
+    .eq('event_type', ALL_EVENTS)
+  if (updateError !== null) {
+    return { ok: false, error: updateError.message }
+  }
   const { error } = await service.from('notification_preferences').upsert(
     {
       workspace_id: workspaceId,
@@ -53,13 +64,10 @@ export async function getAlertsEnabled(): Promise<boolean> {
   if (user === null) {
     return true
   }
-  const { data } = await session
-    .from('notification_preferences')
-    .select('in_app')
-    .eq('user_id', user.id)
-    .eq('event_type', ALL_EVENTS)
-    .maybeSingle()
-  return data?.in_app ?? true
+  const service = await createServiceClient()
+  const channels = await readAlertChannels(service, [user.id])
+  // Display only: an unreadable preference shows the switch as on, and the delivery paths fail closed.
+  return channels?.get(user.id)?.inApp ?? true
 }
 
 /**
