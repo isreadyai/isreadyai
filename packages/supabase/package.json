@@ -1,6 +1,6 @@
 {
   "name": "@isreadyai/supabase",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Typed Supabase client, generated database types, and local Supabase infrastructure for isready.ai.",
   "license": "LicenseRef-PolyForm-Shield-1.0.0",
@@ -18,21 +18,21 @@
     "start": "supabase start",
     "stop": "supabase stop",
     "reset": "supabase db reset",
-    "test": "supabase db test",
+    "test": "supabase test db",
     "status": "supabase status",
-    "deploy:remote": "supabase db push --db-url \"$DB_URL\" --yes",
-    "deploy:remote:dry-run": "supabase db push --db-url \"$DB_URL\" --dry-run",
+    "deploy:remote": "supabase db push --remote=\"${DB_URL:?DB_URL must be set}\" --yes",
+    "deploy:remote:dry-run": "supabase db push --remote=\"${DB_URL:?DB_URL must be set}\" --dry-run",
     "generate:types:local": "./scripts/generate-types.sh local",
     "generate:types:remote": "./scripts/generate-types.sh remote",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.117.2"
+    "@supabase/supabase-js": "^2.120.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.4",
-    "oxfmt": "^0.72.0",
-    "supabase": "^2.120.0",
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.82.0",
+    "supabase": "^3.5.0",
     "typescript": "~7.0.2"
   }
 }

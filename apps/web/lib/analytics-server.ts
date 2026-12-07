@@ -1,3 +1,5 @@
+import { ANALYTICS_CONSENT_COOKIE } from './analytics-consent'
+
 // MARK: - GA4 server-side conversion events (Measurement Protocol)
 
 const GA_ID = process.env.GA_MEASUREMENT_ID ?? ''
@@ -9,15 +11,15 @@ export interface IGaSession {
 }
 
 /**
- * Pulls the GA4 client_id + session_id out of the request cookies. Both only
- * exist once the visitor granted analytics consent (Consent Mode), so a null
- * result means "no consent / no GA session" and the caller simply skips the
- * event — keeping server-side tracking consent-aware. Cookie shapes (GS2 since
- * May 2025): `_ga = GA1.1.<client_id>.<ts>`, `_ga_<id> = GS2.1.s<session_id>$…`.
+ * Existing GA cookies can outlive a visitor's consent. Check the choice before
+ * reading analytics IDs for server-side attribution.
  */
 export function gaSessionFromCookies(
   read: (name: string) => string | undefined,
 ): IGaSession | null {
+  if (read(ANALYTICS_CONSENT_COOKIE) !== 'granted') {
+    return null
+  }
   const ga = read('_ga')
   if (ga === undefined) {
     return null
@@ -54,6 +56,7 @@ export async function sendGaEvent(
   }
   const body = JSON.stringify({
     client_id: session.clientId,
+    consent: { ad_user_data: 'DENIED', ad_personalization: 'DENIED' },
     events: [
       {
         name,

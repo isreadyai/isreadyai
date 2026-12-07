@@ -26,3 +26,24 @@ export function websiteNode() {
     dateModified: new Date().toISOString(),
   }
 }
+
+export function researchDatasetNode(input: {
+  name: string
+  description: string
+  from: string
+  to: string
+  variableMeasured: string[]
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: input.name,
+    description: input.description,
+    url: `${SITE_URL}/research`,
+    creator: organizationNode(),
+    license: `${SITE_URL}/terms-and-conditions`,
+    temporalCoverage: `${input.from}/${input.to}`,
+    isAccessibleForFree: true,
+    variableMeasured: input.variableMeasured,
+  }
+}

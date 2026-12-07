@@ -29,7 +29,9 @@ export function TurnstileWidget({ siteKey, onToken, resetSignal }: ITurnstileWid
   const widgetIdRef = useRef<string | null>(null)
   // Keep the latest callback without re-rendering the widget on every parent render.
   const onTokenRef = useRef(onToken)
-  onTokenRef.current = onToken
+  useEffect(() => {
+    onTokenRef.current = onToken
+  }, [onToken])
 
   useEffect(() => {
     let cancelled = false

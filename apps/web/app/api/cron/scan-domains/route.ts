@@ -1,6 +1,7 @@
 import { allChecks, isScanReport, scan, scanSite } from '@isreadyai/scanner'
 import type { IScanReport } from '@isreadyai/scanner'
 import { createServiceClient, isSupabaseConfigured } from '@isreadyai/supabase'
+import { readAlertChannels, type IAlertChannels } from '@/lib/alert-preferences'
 import { isAuthorizedCron } from '@/lib/cron-auth'
 import { sendScoreDropEmail } from '@/lib/email-monitoring'
 import { resolveEntitlements, type IEntitlements } from '@/lib/entitlements'
@@ -280,17 +281,18 @@ async function maybeAlert(
     return
   }
 
-  // The owner's global switch (notification_preferences '*' row) gates each
-  // channel independently: in_app for the inbox, email for the Resend alert.
-  let pref: { in_app: boolean; email: boolean } | null = null
+  /**
+   * Any '*' row of the owner in any workspace counts, folded by readAlertChannels; each
+   * channel gates independently (in_app inbox, email Resend alert). Unreadable preferences
+   * send no alert (fail closed).
+   */
+  let channels: IAlertChannels | undefined
   if (domain.created_by !== null) {
-    const { data } = await client
-      .from('notification_preferences')
-      .select('in_app, email')
-      .eq('user_id', domain.created_by)
-      .eq('event_type', '*')
-      .maybeSingle()
-    pref = data
+    const folded = await readAlertChannels(client, [domain.created_by])
+    if (folded === null) {
+      return
+    }
+    channels = folded.get(domain.created_by)
   }
 
   const delta = previousOverall === null ? 0 : previousOverall - overall
@@ -301,7 +303,7 @@ async function maybeAlert(
         ? `Down ${delta} pts from ${previousOverall}/100 since the last check.`
         : `Below your alert threshold of ${threshold}.`
 
-  if (pref?.in_app !== false) {
+  if (channels?.inApp !== false) {
     // Best-effort: a failed notification insert must not fail the alert engine.
     await client.from('notifications').insert({
       workspace_id: domain.workspace_id,
@@ -315,7 +317,7 @@ async function maybeAlert(
   }
 
   // Email the owner the dropped report (PDF + LLM .md). Best-effort.
-  if (pref?.email !== false && domain.created_by !== null) {
+  if (channels?.email !== false && domain.created_by !== null) {
     const { data: profile } = await client
       .from('profiles')
       .select('email')

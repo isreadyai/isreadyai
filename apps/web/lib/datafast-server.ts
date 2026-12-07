@@ -1,3 +1,5 @@
+import { ANALYTICS_CONSENT_COOKIE } from './analytics-consent'
+
 // MARK: - DataFast server-side attribution helpers
 
 export interface IDataFastSession {
@@ -17,6 +19,9 @@ export function dataFastSessionFromCookies(
   read: (name: string) => string | undefined,
 ): IDataFastSession | null {
   try {
+    if (read(ANALYTICS_CONSENT_COOKIE) !== 'granted') {
+      return null
+    }
     const visitorId = read(DATAFAST_VISITOR_COOKIE)?.trim() ?? ''
     const sessionId = read(DATAFAST_SESSION_COOKIE)?.trim() ?? ''
     if (visitorId === '' || sessionId === '') {

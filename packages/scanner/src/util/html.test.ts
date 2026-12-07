@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { extractAnchors, extractLinkTags } from './html.ts'
+import { extractAnchors, extractLinkTags, htmlToText, stripNonContent } from './html.ts'
 
 describe('extractAnchors', () => {
   test('reads href and collapsed visible text', () => {
@@ -45,5 +45,61 @@ describe('extractLinkTags', () => {
 
   test('returns empty strings for missing attributes', () => {
     expect(extractLinkTags('<link>')).toEqual([{ rel: '', type: '', href: '' }])
+  })
+})
+
+describe('stripNonContent', () => {
+  test('removes a plain script block and a style block for both replacements', () => {
+    expect(stripNonContent('<script>alert(1)</script>', ' ')).toBe(' ')
+    expect(stripNonContent('<script>alert(1)</script>', '')).toBe('')
+    expect(stripNonContent('<style>body{}</style>', ' ')).toBe(' ')
+    expect(stripNonContent('<style>body{}</style>', '')).toBe('')
+  })
+
+  test('treats spaced, newline, uppercase and attributed end tags as closing', () => {
+    expect(stripNonContent('a<script>secret</script >b', '')).toBe('ab')
+    expect(stripNonContent('a<script>secret</script\n>b', '')).toBe('ab')
+    expect(stripNonContent('a<script>secret</SCRIPT>b', '')).toBe('ab')
+    expect(stripNonContent('a<script>secret</script foo>b', '')).toBe('ab')
+    expect(stripNonContent('a<style>secret</style >b', '')).toBe('ab')
+  })
+
+  test('removes comments closed by --> and by --!>', () => {
+    expect(stripNonContent('a<!-- hidden -->b', '')).toBe('ab')
+    expect(stripNonContent('a<!-- hidden --!>b', '')).toBe('ab')
+  })
+
+  test('removes a nested script fragment that re-forms a tag', () => {
+    const result = stripNonContent('<scr<script></script>ipt>alert(1)</script>', '')
+    expect(/<script/i.test(result)).toBe(false)
+    expect(/<\/script/i.test(result)).toBe(false)
+  })
+
+  test('removes several blocks and keeps surrounding markup', () => {
+    const html =
+      '<div>Hello</div><script>x</script><p>World</p><style>y</style><!--z--><span>End</span>'
+    expect(stripNonContent(html, '')).toBe('<div>Hello</div><p>World</p><span>End</span>')
+    expect(stripNonContent(html, ' ')).toBe('<div>Hello</div> <p>World</p>  <span>End</span>')
+  })
+
+  test('returns input without blocks unchanged', () => {
+    const html = '<div><p>Hello <b>there</b></p></div>'
+    expect(stripNonContent(html, '')).toBe(html)
+    expect(stripNonContent(html, ' ')).toBe(html)
+  })
+
+  test('removes a comment that contains a script tag and keeps the following text', () => {
+    expect(stripNonContent('<!-- <script> -->visible text', '')).toBe('visible text')
+    expect(stripNonContent('<!-- <script> -->visible text', ' ')).toBe(' visible text')
+  })
+})
+
+describe('htmlToText', () => {
+  test('drops a script whose end tag contains whitespace', () => {
+    expect(htmlToText('<p>Hi</p><script>var x="<b>";</script ><p>there</p>')).toBe('Hi there')
+  })
+
+  test('drops a comment that contains a script tag and keeps the following text', () => {
+    expect(htmlToText('<!-- <script> -->visible text')).toBe('visible text')
   })
 })

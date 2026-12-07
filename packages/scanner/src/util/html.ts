@@ -53,6 +53,42 @@ export interface ILinkTag {
 const TAG_RE = (tag: string) => new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'gi')
 
 /**
+ * Text written in place of each removed script block, style block, or comment.
+ *
+ * Both values are shorter than the shortest block the helper matches
+ * (`<!---->`, 7 characters), so each changing pass strictly shortens the
+ * string and the loop terminates.
+ *
+ * @export
+ * @typedef {TStripReplacement}
+ */
+export type TStripReplacement = '' | ' '
+
+/**
+ * Remove script blocks, style blocks, and comments from an HTML string.
+ *
+ * The result is the input with script blocks, style blocks and comments
+ * removed. It is not an HTML sanitizer.
+ *
+ * @param {string} html - The HTML string to strip.
+ * @param {TStripReplacement} replacement - Text written in place of each removed block.
+ * @returns {string} The input with script blocks, style blocks and comments removed.
+ * @export
+ */
+export function stripNonContent(html: string, replacement: TStripReplacement): string {
+  let current = html
+  let next = html
+  do {
+    current = next
+    next = current
+      .replace(SCRIPT_BLOCK_RE, replacement)
+      .replace(STYLE_BLOCK_RE, replacement)
+      .replace(COMMENT_BLOCK_RE, replacement)
+  } while (next !== current)
+  return current
+}
+
+/**
  * Strip scripts, styles, tags and collapse whitespace into readable text.
  *
  * @param {string} html - The HTML string to convert.
@@ -60,10 +96,7 @@ const TAG_RE = (tag: string) => new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}
  * @export
  */
 export function htmlToText(html: string): string {
-  return html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
+  return stripNonContent(html, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
@@ -318,6 +351,10 @@ export function extractLinkTags(html: string): ILinkTag[] {
 }
 
 // MARK: - internal
+
+const SCRIPT_BLOCK_RE = /<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi
+const STYLE_BLOCK_RE = /<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi
+const COMMENT_BLOCK_RE = /<!--[\s\S]*?--!?>/g
 
 function attrValue(attrs: string, name: string): string | undefined {
   const re = new RegExp(`(?:^|[\\s"'])${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i')
