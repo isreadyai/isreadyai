@@ -171,7 +171,7 @@ export const privacyContent: LegalContent = {
       heading: '11. Cookies and Analytics',
       paragraphs: [
         'Essential cookies and local storage keep you signed in and remember your preferences.',
-        'If you accept analytics, Google Analytics and DataFast use cookies to measure visits and help us attribute sign-ups and subscriptions. Google tags may send limited signals without analytics cookies before you choose or after you reject. Advertising consent stays off.',
+        'If you accept analytics, Google Analytics and DataFast use cookies to measure visits and help us attribute sign-ups and subscriptions. Google tags may send limited signals without analytics cookies before you choose or after you reject. Advertising consent stays off, and we do not sell your data.',
         'To change your choice, open Cookie preferences in the footer. You can use isready.ai with analytics cookies turned off.',
       ],
     },

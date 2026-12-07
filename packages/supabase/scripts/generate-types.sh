@@ -37,14 +37,9 @@ load_env_var() {
   export "$name=$value"
 }
 
-SUPABASE_BIN="$SUPABASE_PKG_DIR/node_modules/.bin/supabase"
-if [ ! -x "$SUPABASE_BIN" ]; then
-  SUPABASE_BIN="$(command -v supabase || echo 'bunx supabase')"
-fi
-
 case "$MODE" in
   local)
-    "$SUPABASE_BIN" gen types typescript --local --schema public > "$DB_TYPES_FILE"
+    bun run supabase gen types typescript --schema public > "$DB_TYPES_FILE"
     ;;
   remote)
     load_env_var SUPABASE_PROJECT_ID
@@ -52,7 +47,7 @@ case "$MODE" in
       echo "Missing SUPABASE_PROJECT_ID (set it in $ENV_FILE or export it)." >&2
       exit 1
     fi
-    "$SUPABASE_BIN" gen types typescript --project-id "$SUPABASE_PROJECT_ID" --schema public > "$DB_TYPES_FILE"
+    bun run supabase gen types typescript --remote="$SUPABASE_PROJECT_ID" --schema public > "$DB_TYPES_FILE"
     ;;
   *)
     echo "Usage: $0 {local|remote}" >&2
@@ -60,6 +55,6 @@ case "$MODE" in
     ;;
 esac
 
-"$SUPABASE_PKG_DIR/node_modules/.bin/oxfmt" "$DB_TYPES_FILE"
+bun x --no-install oxfmt "$DB_TYPES_FILE"
 
 echo "✓ Types generated: $DB_TYPES_FILE ($(wc -l < "$DB_TYPES_FILE") lines)"

@@ -10,7 +10,7 @@ import { EPlan } from '@/lib/plans'
  * and is never logged or exposed to the client bundle.
  */
 
-const API_VERSION = '2026-08-26.dahlia'
+const API_VERSION = '2026-11-18.endive'
 
 let stripe: Stripe | null = null
 

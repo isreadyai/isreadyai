@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-07
+
 ### Added
 
 - Added an AI readiness checker page that lists every check, the score bands and what the report contains.
@@ -22,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced the homepage checks-performed counter with live stats from each site's latest on-demand scan and added a grade-band explainer.
 - Probed the homepage as eight AI crawler user agents instead of GPTBot alone (score version 2026.10.1).
 - Tracked the Turborepo agent guidance in AGENTS.md and excluded it from the formatter.
+- Updated the web, CLI, and database dependencies and the GitHub Actions toolchain. Updated the bundled browser to agent-browser 0.45.0.
 
 ### Fixed
 
@@ -35,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Enforced the existing column-level access rules when a Supabase stack grants table reads by default.
 - Updated Next.js to 16.4.6, DOMPurify to 3.4.18, undici to 7.30.2 and zod to 4.6.7 to clear the audit advisories, and ignored the unpatched picomatch advisory in CI.
 
 ## [1.2.0] - 2026-10-08
@@ -255,7 +259,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Turborepo pipeline with Bun as runtime and package manager.
 - CI: lint (`oxlint`), format check (`oxfmt`), type-check, tests, and build.
 
-[Unreleased]: https://github.com/isreadyai/isreadyai/compare/v1.0.6...HEAD
+[Unreleased]: https://github.com/isreadyai/isreadyai/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/isreadyai/isreadyai/compare/1.1.4...1.3.0
 [1.0.6]: https://github.com/isreadyai/isreadyai/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/isreadyai/isreadyai/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/isreadyai/isreadyai/compare/v1.0.3...v1.0.4
