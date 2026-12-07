@@ -74,7 +74,7 @@ enable_signup = true
 enable_anonymous_sign_ins = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 double_confirm_changes = true
 # Required: when off, updateUser({email}) implicitly confirms an arbitrary email
 # with no inbox proof, so an anonymous session could claim a victim's email and

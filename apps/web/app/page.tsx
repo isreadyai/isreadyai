@@ -51,7 +51,7 @@ export default async function HomePage({
 
   const [corpus, prices] = await Promise.all([
     loadCorpusStats(),
-    getPlanPrices((await headers()).get('x-vercel-ip-country')),
+    headers().then((requestHeaders) => getPlanPrices(requestHeaders.get('x-vercel-ip-country'))),
   ])
 
   const faqEntries = [9, 10, 11, 7, 1, 2, 3, 4, 5, 6, 8].map((i) => ({

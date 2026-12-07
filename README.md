@@ -77,14 +77,14 @@ and AI Gateway credentials for Ask your site.
 
 ### Prerequisites
 
-- **Bun** ≥ 1.3
+- **Bun** ≥ 1.4.5
   ```sh
   curl -fsSL https://bun.com/install | bash
   ```
-- **Node.js** ≥ 20.9 (for Next.js tooling)
+- **Node.js** ≥ 22.19 for the web app and its tooling
 - **Docker** — only for `bun run dev`, which boots a local Supabase stack via
   the Supabase CLI. The CLI itself is just for the scan engine and needs no Docker.
-- Optional: **Node.js** ≥ 24 and
+- Optional:
   [agent-browser](https://agent-browser.dev/installation) for local `--smart-ai`
   audits:
   ```sh

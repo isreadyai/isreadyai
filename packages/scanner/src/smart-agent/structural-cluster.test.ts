@@ -126,6 +126,16 @@ describe('structuralFingerprint', () => {
     expect(() => structuralFingerprint('<div><p>no closing tags')).not.toThrow()
   })
 
+  test('a script with a spaced or newline end tag does not change the fingerprint', () => {
+    const base =
+      '<html><body><header><nav><a href="/">Home</a></nav></header><main><article><h1>Title</h1><p>Body</p></article></main></body></html>'
+    const fingerprint = structuralFingerprint(base)
+    expect(structuralFingerprint(base + '<script>var a="<div><p>";</script >')).toEqual(fingerprint)
+    expect(structuralFingerprint(base + '<script>var a="<div><p>";</script\n>')).toEqual(
+      fingerprint,
+    )
+  })
+
   test('<script> and <style> content is excluded from the skeleton', () => {
     const clean = '<html><body><main><article><h1>Hi</h1></article></main></body></html>'
     const withNoise = `<html><body>

@@ -11,7 +11,8 @@
     "no-await-in-loop": "off",
     "typescript/no-explicit-any": "error",
     "eqeqeq": "error",
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "react/set-state-in-effect": "warn"
   },
   "overrides": [
     {

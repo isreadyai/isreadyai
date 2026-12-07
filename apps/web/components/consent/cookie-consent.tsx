@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import {
-  readAnalyticsConsent,
+  restoreAnalyticsConsent,
   type TAnalyticsConsent,
   writeAnalyticsConsent,
 } from '@/lib/analytics-consent'
@@ -19,14 +19,12 @@ declare global {
   }
 }
 
-// Consent defaults are set to 'denied' before GTM loads (inline script in the
-// root layout); this only flips analytics/ads to the visitor's choice.
 function updateConsent(choice: TAnalyticsConsent): void {
   window.gtag?.('consent', 'update', {
     analytics_storage: choice,
-    ad_storage: choice,
-    ad_user_data: choice,
-    ad_personalization: choice,
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
   })
 }
 
@@ -44,21 +42,16 @@ export function CookiePreferencesLink({ className }: { className?: string }) {
   )
 }
 
-/**
- * GDPR cookie banner wired to Consent Mode v2. Shows once until a choice is
- * stored; re-openable from the footer via the REOPEN_EVENT. Accept grants
- * analytics + ads storage, Reject leaves the denied defaults in place.
- */
 export function CookieConsent() {
   const t = useTranslations('cookies')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const stored = readAnalyticsConsent()
-    if (stored === 'granted') {
-      updateConsent('granted')
-    } else if (stored === null) {
+    const stored = restoreAnalyticsConsent()
+    if (stored === null) {
       setOpen(true)
+    } else {
+      updateConsent(stored)
     }
     const reopen = () => setOpen(true)
     window.addEventListener(REOPEN_EVENT, reopen)

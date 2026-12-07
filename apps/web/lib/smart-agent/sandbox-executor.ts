@@ -1,43 +1,19 @@
 import type { ICommandResult, ISmartAgentCommandExecutor } from '@isreadyai/scanner'
 import { Sandbox } from '@vercel/sandbox'
-import { sandboxCredentials } from './executor-target'
+import { sandboxCredentials } from './executor-target.ts'
 
-const AGENT_BROWSER_VERSION = '0.27.3'
+const AGENT_BROWSER_VERSION = '0.45.0'
 const SNAPSHOT_ID = process.env.AGENT_BROWSER_SNAPSHOT_ID
-const CHROMIUM_SYSTEM_DEPS = [
-  'nss',
-  'nspr',
-  'libxkbcommon',
-  'atk',
-  'at-spi2-atk',
-  'at-spi2-core',
-  'libXcomposite',
-  'libXdamage',
-  'libXrandr',
-  'libXfixes',
-  'libXcursor',
-  'libXi',
-  'libXtst',
-  'libXScrnSaver',
-  'libXext',
-  'mesa-libgbm',
-  'libdrm',
-  'mesa-libGL',
-  'mesa-libEGL',
-  'cups-libs',
-  'alsa-lib',
-  'pango',
-  'cairo',
-  'gtk3',
-  'dbus-libs',
-]
 
 type TSandbox = Awaited<ReturnType<typeof Sandbox.create>>
 
 export class SandboxAgentBrowserExecutor implements ISmartAgentCommandExecutor {
   readonly name = 'agent-browser on Vercel Sandbox'
+  private readonly sandbox: TSandbox
 
-  private constructor(private readonly sandbox: TSandbox) {}
+  private constructor(sandbox: TSandbox) {
+    this.sandbox = sandbox
+  }
 
   static async create(): Promise<SandboxAgentBrowserExecutor> {
     const credentials = sandboxCredentials()
@@ -105,20 +81,11 @@ export async function createAgentBrowserSandboxSnapshot(): Promise<string> {
 async function bootstrap(sandbox: TSandbox): Promise<void> {
   await requireSuccess(
     sandbox,
-    'sh',
-    [
-      '-c',
-      `sudo dnf clean all 2>&1 && sudo dnf install -y --skip-broken ${CHROMIUM_SYSTEM_DEPS.join(' ')} 2>&1 && sudo ldconfig 2>&1`,
-    ],
-    'Chromium system dependencies',
-  )
-  await requireSuccess(
-    sandbox,
     'npm',
     ['install', '-g', `agent-browser@${AGENT_BROWSER_VERSION}`],
     'agent-browser install',
   )
-  await requireSuccess(sandbox, 'npx', ['agent-browser', 'install'], 'Chromium install')
+  await requireSuccess(sandbox, 'agent-browser', ['install', '--with-deps'], 'Chromium install')
 }
 
 async function requireSuccess(

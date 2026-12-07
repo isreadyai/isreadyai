@@ -15,7 +15,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // redirect() throws NEXT_REDIRECT, so it must stay OUTSIDE the try/catch.
   let signedIn = false
   let needsConsent = false
-  let banner: ReactNode = null
+  let summary: ReturnType<typeof getSubscriptionSummary> | null = null
   let workspaces: IWorkspaceOption[] = []
   let activeWorkspaceId: string | null = null
   let canManageWorkspace = false
@@ -38,7 +38,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       // which has no metadata to seed it) is sent to /welcome before they can use
       // the app. /welcome lives outside this route group, so no redirect loop.
       needsConsent = profile === null || profile.terms_accepted_at === null
-      const summary = getSubscriptionSummary({
+      summary = getSubscriptionSummary({
         plan: profile?.plan,
         subscription_status: profile?.subscription_status,
         subscription_current_period_end: profile?.subscription_current_period_end,
@@ -46,14 +46,6 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         stripe_subscription_id: profile?.stripe_subscription_id,
         cancel_at_period_end: profile?.cancel_at_period_end,
       })
-      banner = (
-        <BillingBanner
-          severity={summary.severity}
-          uiState={summary.uiState}
-          cta={recommendedCta(summary)}
-          scope="shell"
-        />
-      )
       workspaces = await listWorkspaceOptions(supabase, user.id)
       activeWorkspaceId = await getActiveWorkspaceId(supabase, user.id)
       canManageWorkspace = isWorkspaceManager(
@@ -72,6 +64,16 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     // land after consenting; the exact sub-path isn't recoverable server-side.
     redirect(`/welcome?next=${encodeURIComponent('/dashboard')}`)
   }
+
+  const banner =
+    summary === null ? null : (
+      <BillingBanner
+        severity={summary.severity}
+        uiState={summary.uiState}
+        cta={recommendedCta(summary)}
+        scope="shell"
+      />
+    )
 
   return (
     <DashboardShell
