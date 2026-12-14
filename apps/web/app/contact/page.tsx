@@ -3,13 +3,18 @@ import { getTranslations } from 'next-intl/server'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { ContactForm } from '@/components/contact/contact-form'
+import { indexablePageMetadata } from '@/lib/page-metadata'
 
 type TReason = 'feedback' | 'bug' | 'fraud' | 'other'
 const REASONS = new Set<TReason>(['feedback', 'bug', 'fraud', 'other'])
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('contact')
-  return { title: t('metaTitle'), description: t('metaDescription') }
+  return indexablePageMetadata({
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    path: '/contact',
+  })
 }
 
 export default async function ContactPage({

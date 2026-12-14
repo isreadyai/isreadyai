@@ -1,12 +1,9 @@
 'use client'
 
 import { useEffect } from 'react'
-import {
-  ANALYTICS_CONSENT_EVENT,
-  readAnalyticsConsent,
-  type TAnalyticsConsent,
-} from '@/lib/analytics-consent'
+import { ANALYTICS_CONSENT_EVENT, restoreAnalyticsConsent } from '@/lib/analytics-consent'
 import { isDataFastEnabledForCurrentHost, startDataFast, stopDataFast } from '@/lib/datafast'
+import { clientAnalyticsAllowed } from '@/lib/funnel'
 
 type TIdleWindow = typeof window & {
   requestIdleCallback?: (callback: () => void, options?: { timeout?: number }) => number
@@ -37,7 +34,7 @@ function scheduleIdleTask(task: () => void): () => void {
 }
 
 function shouldStartDataFast(): boolean {
-  return isDataFastEnabledForCurrentHost() && readAnalyticsConsent() === 'granted'
+  return isDataFastEnabledForCurrentHost() && clientAnalyticsAllowed()
 }
 
 export function DataFastAnalytics() {
@@ -61,10 +58,11 @@ export function DataFastAnalytics() {
       void stopDataFast()
     }
 
+    restoreAnalyticsConsent()
     scheduleStart()
 
     const onConsentChange = (event: Event) => {
-      const choice = (event as CustomEvent<{ choice?: TAnalyticsConsent }>).detail?.choice
+      const choice = (event as CustomEvent<{ choice?: string }>).detail?.choice
       if (choice === 'granted') {
         scheduleStart()
       } else if (choice === 'denied') {

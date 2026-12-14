@@ -17,6 +17,7 @@ import {
 } from '@isreadyai/scanner'
 import { aiSearchScore, combinedScore, deepTrackScore, smartTrackScore } from '@/lib/score'
 import { deepScanLimit } from '@/lib/deep-scan'
+import { trackFunnelEvent } from '@/lib/funnel'
 import { recallScanWriteToken, rememberScanWriteToken } from '@/lib/scan-write-token-client'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -118,6 +119,7 @@ export function ReportView({
         setRescanning(false)
         return
       }
+      trackFunnelEvent('scan_started')
       const data = (await response.json()) as { id: string; writeToken?: string }
       if (data.writeToken !== undefined) {
         rememberScanWriteToken(data.id, data.writeToken)
@@ -206,6 +208,10 @@ export function ReportView({
     findingsRef.current?.querySelectorAll('details').forEach((details) => (details.open = open))
     setAnyOpen(open)
   }
+
+  useEffect(() => {
+    trackFunnelEvent('report_viewed')
+  }, [])
 
   // Restore a persisted deep scan on load so a past scan reflects it (no ?deep=true
   // needed): if the row carries a siteReport, the report opens site-wide.

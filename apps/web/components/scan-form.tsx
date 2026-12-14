@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { TextInput } from '@/components/ui/text-input'
 import { notify } from '@/components/ui/toast'
 import { useAccount } from '@/lib/use-account'
+import { trackFunnelEvent } from '@/lib/funnel'
 import { rememberScanWriteToken } from '@/lib/scan-write-token-client'
 
 const SCAN_FORM_MODES = ['quick', 'deep'] as const
@@ -77,6 +78,7 @@ export function ScanForm({
         inFlight.current = false
         return
       }
+      trackFunnelEvent('scan_started')
       const data = (await response.json()) as { id: string; writeToken?: string }
       if (data.writeToken !== undefined) {
         rememberScanWriteToken(data.id, data.writeToken)

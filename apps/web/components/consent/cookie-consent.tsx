@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import {
   restoreAnalyticsConsent,
   type TAnalyticsConsent,
+  type TConsentRegion,
   writeAnalyticsConsent,
 } from '@/lib/analytics-consent'
 
@@ -42,21 +43,21 @@ export function CookiePreferencesLink({ className }: { className?: string }) {
   )
 }
 
-export function CookieConsent() {
+export function CookieConsent({ region }: { region: TConsentRegion }) {
   const t = useTranslations('cookies')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const stored = restoreAnalyticsConsent()
-    if (stored === null) {
+    if (region === 'opt-in' && stored === null) {
       setOpen(true)
-    } else {
+    } else if (stored !== null) {
       updateConsent(stored)
     }
     const reopen = () => setOpen(true)
     window.addEventListener(REOPEN_EVENT, reopen)
     return () => window.removeEventListener(REOPEN_EVENT, reopen)
-  }, [])
+  }, [region])
 
   function choose(choice: TAnalyticsConsent): void {
     writeAnalyticsConsent(choice)

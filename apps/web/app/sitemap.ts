@@ -7,8 +7,6 @@ import { SITE_URL } from '@/lib/site'
 const PATHS = [
   '',
   '/pricing',
-  '/privacy',
-  '/terms-and-conditions',
   '/acknowledgements',
   '/contact',
   '/research',

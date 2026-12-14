@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
+import { indexablePageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
-  title: 'Acknowledgements — isready.ai',
+export const metadata = indexablePageMetadata({
+  title: 'Acknowledgements',
   description: 'The open-source libraries and tools that make isready.ai possible.',
-  robots: { index: true, follow: true },
-}
+  path: '/acknowledgements',
+})
 
 interface IThanksItem {
   name: string

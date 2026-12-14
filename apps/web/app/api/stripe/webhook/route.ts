@@ -7,6 +7,8 @@ import { getStripe, isStripeConfigured } from '@/lib/stripe'
 import { invoiceSubscriptionId, subscriptionPeriodEnd } from '@/lib/stripe-objects'
 import { higherPlan, planFromPrice, planFromStatus, planRank } from '@/lib/stripe-plan'
 import { sendGaEvent } from '@/lib/analytics-server'
+import { sendDataFastEvent } from '@/lib/datafast-server'
+import { SITE_URL } from '@/lib/site'
 
 // MARK: - POST /api/stripe/webhook — Stripe subscription lifecycle
 
@@ -112,6 +114,15 @@ async function handleEvent(
         ],
       },
     )
+    const visitorId = session.metadata?.datafast_visitor_id ?? ''
+    const datafastSessionId = session.metadata?.datafast_session_id ?? ''
+    if (visitorId !== '' && datafastSessionId !== '') {
+      await sendDataFastEvent(
+        { visitorId, sessionId: datafastSessionId },
+        'purchase',
+        `${SITE_URL}/dashboard/billing`,
+      )
+    }
     return
   }
   if (

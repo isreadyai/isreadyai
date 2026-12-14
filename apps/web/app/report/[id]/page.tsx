@@ -12,16 +12,23 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { hostOf } from '@/lib/url'
 import { websiteIdForScanUrl } from '@/lib/website-for-scan'
 import { resolveWorkspaceContext } from '@/lib/workspace-context'
+import { privatePageMetadata } from '@/lib/page-metadata'
 import { signProxyToken } from '@/lib/proxy-token'
 
 // MARK: - Report page (public / shareable view)
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}): Promise<Metadata> {
   const t = await getTranslations('report')
-  return {
+  const { id } = await params
+  return privatePageMetadata({
     title: t('title'),
-    robots: { index: false, follow: true },
-  }
+    path: `/report/${encodeURIComponent(id)}`,
+    follow: true,
+  })
 }
 
 export default async function ReportPage({ params }: { params: Promise<{ id: string }> }) {

@@ -1,8 +1,8 @@
 'use client'
 
 import type { DataFastWeb } from 'datafast'
+import { DATAFAST_WEBSITE_ID } from '@/lib/datafast-server'
 
-const DATAFAST_WEBSITE_ID = 'dfid_HsawmXCKgvdU04D9NsN2Z'
 const DATAFAST_PRODUCTION_HOSTNAMES = new Set(['isready.ai', 'www.isready.ai'])
 
 let datafast: Promise<DataFastWeb | null> | null = null

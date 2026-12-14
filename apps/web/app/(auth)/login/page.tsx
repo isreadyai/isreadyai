@@ -3,10 +3,11 @@ import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { LoginForm } from '@/components/auth/login-form'
 import { LoginBackdrop } from '@/components/auth/login-backdrop'
+import { privatePageMetadata } from '@/lib/page-metadata'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('login')
-  return { title: t('title'), robots: { index: false, follow: false } }
+  return privatePageMetadata({ title: t('title'), path: '/login', follow: false })
 }
 
 /** User login page with OAuth and email sign-in. */

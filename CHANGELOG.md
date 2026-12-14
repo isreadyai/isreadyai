@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Gated Google Analytics, DataFast, and Cloudflare Web Analytics on country consent and updated the privacy notice.
+
+### Fixed
+
+- Gave public pages their own canonical and social metadata, removed noindex legal pages from the sitemap, and pointed the header Pricing link at /pricing.
+- Made the homepage headline accessible name one sentence.
+
 ## [1.3.0] - 2026-12-07
 
 ### Added

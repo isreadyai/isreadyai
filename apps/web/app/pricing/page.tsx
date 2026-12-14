@@ -4,13 +4,18 @@ import type { Metadata } from 'next'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { PremiumTiers } from '@/components/premium-tiers'
+import { indexablePageMetadata } from '@/lib/page-metadata'
 import { getPlanPrices } from '@/lib/plan-prices'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('pricing')
-  return { title: `${t('title')} · isready.ai`, description: t('subtitle') }
+  return indexablePageMetadata({
+    title: t('title'),
+    description: t('subtitle'),
+    path: '/pricing',
+  })
 }
 
 /** Pricing page with premium plan tiers and adaptive currency support. */

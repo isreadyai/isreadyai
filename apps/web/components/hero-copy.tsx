@@ -21,7 +21,10 @@ export async function HeroCopy({ mkt }: { mkt: number }) {
     return (
       <>
         <Reveal delay={0.08}>
-          <h1 className={HEADLINE_CLASS}>
+          <h1
+            aria-label={`${t('hero.questionPrefix')} ${t('hero.assistantChatgpt')}${t('hero.title2')}`}
+            className={HEADLINE_CLASS}
+          >
             <span className="block">{t('hero.questionPrefix')}</span>
             <span className="mt-2 block">
               <FlipBoardText

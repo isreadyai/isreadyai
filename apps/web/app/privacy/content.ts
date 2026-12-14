@@ -5,7 +5,7 @@ import type { LegalContent } from '@/components/legal-page'
 
 export const privacyContent: LegalContent = {
   title: 'Privacy Policy',
-  updated: '7 December 2026',
+  updated: '14 December 2026',
   intro: [
     'This Privacy Policy explains how isready.ai ("isready.ai", "we", "us") collects, uses, and protects personal data when you use our website, dashboard, API, CLI, and related services (together, the "Service").',
     'isready.ai is operated by Smart Squad S.r.l., the same company behind Inksquad. We are committed to handling your data lawfully, transparently, and in line with the EU General Data Protection Regulation (GDPR).',
@@ -99,13 +99,17 @@ export const privacyContent: LegalContent = {
           links: [{ label: 'GitHub', href: 'https://github.com' }],
         },
         {
-          text: '{Google Analytics} and {DataFast} measure how people use our website.',
+          text: '{Google Analytics}, {DataFast}, and {Cloudflare Web Analytics} measure how people use our website when analytics is allowed.',
           links: [
             {
               label: 'Google Analytics',
               href: 'https://policies.google.com/technologies/partner-sites',
             },
             { label: 'DataFast', href: 'https://datafa.st/privacy-policy' },
+            {
+              label: 'Cloudflare Web Analytics',
+              href: 'https://www.cloudflare.com/web-analytics/',
+            },
           ],
         },
       ],
@@ -170,31 +174,40 @@ export const privacyContent: LegalContent = {
     {
       heading: '11. Cookies and Analytics',
       paragraphs: [
-        'Essential cookies and local storage keep you signed in and remember your preferences.',
-        'If you accept analytics, Google Analytics and DataFast use cookies to measure visits and help us attribute sign-ups and subscriptions. Google tags may send limited signals without analytics cookies before you choose or after you reject. Advertising consent stays off, and we do not sell your data.',
-        'To change your choice, open Cookie preferences in the footer. You can use isready.ai with analytics cookies turned off.',
+        'Essential cookies keep you signed in. A separate cookie remembers whether you accepted or rejected analytics, and that cookie may be set in every country. Short-lived hashes of IP addresses used to rate-limit requests are not analytics.',
+        'In the European Union, the European Economic Area (Iceland, Liechtenstein, and Norway), the United Kingdom, and Switzerland, we ask before any analytics cookie or analytics script. Until you choose Accept, we do not load Google Tag Manager, Google Analytics, DataFast, or the Cloudflare Web Analytics beacon. Reject leaves them off. Accept turns on analytics storage only. Advertising cookies stay off in every country.',
+        'In other countries, those analytics tools may load when the page loads. Privacy choices in the footer turns analytics off and keeps it off. A Global Privacy Control signal does the same. If we cannot tell the country, we ask first.',
+        'You can use isready.ai with analytics turned off.',
       ],
     },
     {
-      heading: '12. Security',
+      heading: '12. United States',
+      paragraphs: [
+        'The categories of personal information we collect are the ones already listed in this policy.',
+        'We do not sell personal information, and we do not share it for cross-context behavioral advertising.',
+        'To opt out of analytics, use Privacy choices in the footer. To request access to or deletion of your personal information, email isreadyai@smartsquad.io.',
+      ],
+    },
+    {
+      heading: '13. Security',
       paragraphs: [
         'We apply technical and organizational measures to protect your data, including encryption in transit, hashing of API keys and IP addresses, access controls, and reliance on reputable infrastructure providers. No method of transmission or storage is completely secure, but we work to protect your data using industry-standard practices.',
       ],
     },
     {
-      heading: '13. Children',
+      heading: '14. Children',
       paragraphs: [
         'The Service is not directed to children. It is intended for use by professionals and organizations, and you must be at least 16 years old (or the minimum age required in your country) to use it. We do not knowingly collect personal data from children.',
       ],
     },
     {
-      heading: '14. Changes to This Policy',
+      heading: '15. Changes to This Policy',
       paragraphs: [
         'We may update this Privacy Policy from time to time. When we make material changes, we will update the "Last updated" date above and, where appropriate, notify you. Your continued use of the Service after changes take effect constitutes acceptance of the updated policy.',
       ],
     },
     {
-      heading: '15. Contact',
+      heading: '16. Contact',
       paragraphs: [
         {
           text: 'If you have any questions about this Privacy Policy or how we handle your data, contact Smart Squad S.r.l. at isreadyai@smartsquad.io, or visit {smartsquad.io}.',

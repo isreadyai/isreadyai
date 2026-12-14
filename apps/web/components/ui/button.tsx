@@ -103,7 +103,7 @@ export function Button({
 
   if (href !== undefined) {
     return (
-      <Link href={href} aria-label={ariaLabel} className={classes}>
+      <Link href={href} aria-label={ariaLabel} className={classes} onClick={onPress}>
         {children}
       </Link>
     )

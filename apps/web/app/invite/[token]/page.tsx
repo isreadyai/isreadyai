@@ -3,13 +3,23 @@ import { getTranslations } from 'next-intl/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { AcceptInvite } from '@/components/dashboard/accept-invite'
+import { privatePageMetadata } from '@/lib/page-metadata'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ token: string }>
+}): Promise<Metadata> {
   const t = await getTranslations('dashboard')
-  return { title: t('teamAcceptTitle'), robots: { index: false, follow: false } }
+  const { token } = await params
+  return privatePageMetadata({
+    title: t('teamAcceptTitle'),
+    path: `/invite/${encodeURIComponent(token)}`,
+    follow: false,
+  })
 }
 
 /**

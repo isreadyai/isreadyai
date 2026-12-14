@@ -36,7 +36,7 @@ const NAV_ITEMS: { id: (typeof SECTION_IDS)[number]; key: string; href?: string 
   { id: 'cli', key: 'cli' },
   { id: 'github-action', key: 'action' },
   { id: 'how-it-works', key: 'howItWorks' },
-  { id: 'pricing', key: 'pricing' },
+  { id: 'pricing', key: 'pricing', href: '/pricing' },
   { id: 'faq', key: 'faq' },
 ]
 
