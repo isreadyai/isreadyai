@@ -3,8 +3,8 @@ import { createServiceClient } from '@isreadyai/supabase'
 import type { TPaidPlan } from '@/lib/plans'
 import { SITE_URL } from '@/lib/site'
 import { getPriceId, getStripe, isStripeConfigured } from '@/lib/stripe'
-import type { IGaSession } from '@/lib/analytics-server'
-import type { IDataFastSession } from '@/lib/datafast-server'
+import { sendGaEvent, type IGaSession } from '@/lib/analytics-server'
+import { sendDataFastEvent, type IDataFastSession } from '@/lib/datafast-server'
 
 // MARK: - Checkout session helper
 
@@ -111,7 +111,15 @@ export async function startCheckout(
     subscription_data: { metadata: { supabase_user_id: userId, plan } },
   })
 
-  return session.url !== null ? { url: session.url } : { error: 'failed' }
+  if (session.url === null) {
+    return { error: 'failed' }
+  }
+  // Once, when a Checkout Session exists. The in-place reprice path returns earlier.
+  await Promise.all([
+    sendGaEvent(ga ?? null, 'begin_checkout', { plan }),
+    sendDataFastEvent(datafast ?? null, 'begin_checkout', `${base}/checkout?plan=${plan}`),
+  ])
+  return { url: session.url }
 }
 
 /** The customer's active/trialing/past_due subscriptions, newest first. */

@@ -12,6 +12,7 @@ import { getScanStore } from '@/lib/scan-store'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { hostOf } from '@/lib/url'
 import { websiteIdForScanUrl } from '@/lib/website-for-scan'
+import { privatePageMetadata } from '@/lib/page-metadata'
 import { signProxyToken } from '@/lib/proxy-token'
 
 // MARK: - CI report page (/report/gh/<slug>/<commit>)
@@ -22,12 +23,18 @@ import { signProxyToken } from '@/lib/proxy-token'
  * and render the standard report view.
  */
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; commit: string }>
+}): Promise<Metadata> {
   const t = await getTranslations('report')
-  return {
+  const { slug, commit } = await params
+  return privatePageMetadata({
     title: t('title'),
-    robots: { index: false, follow: true },
-  }
+    path: `/report/gh/${encodeURIComponent(slug)}/${encodeURIComponent(commit)}`,
+    follow: true,
+  })
 }
 
 export default async function CiReportPage({

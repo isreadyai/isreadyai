@@ -1,23 +1,35 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { loadGsap } from '@/lib/load-gsap'
 
-/** Flipping card that cycles through terms */
+/**
+ * Flipping card that cycles through terms.
+ * The server HTML contains only the first term. The other names mount after
+ * hydration, inside aria-hidden panels, so a non-JS reader sees one name.
+ */
 export function FlipBoardText({ terms }: { terms: readonly [string, ...string[]] }) {
   const rootRef = useRef<HTMLSpanElement>(null)
   const panelRefs = useRef<Array<HTMLSpanElement | null>>([])
+  const [animate, setAnimate] = useState(false)
+  const first = terms[0]
+  const longest = terms.reduce((current, term) => (term.length > current.length ? term : current))
+
+  useEffect(() => {
+    if (window.innerWidth < 360) {
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    setAnimate(true)
+  }, [])
 
   useEffect(() => {
     const root = rootRef.current
     const panels = panelRefs.current.filter((panel): panel is HTMLSpanElement => panel !== null)
     const firstPanel = panels[0]
-    if (root === null || firstPanel === undefined || panels.length < 2) {
-      return
-    }
-    // The overlapping flip frames are too dense for very narrow handsets.
-    // Keep the first term static there; the full animation starts at 360px.
-    if (window.innerWidth < 360) {
+    if (!animate || root === null || firstPanel === undefined || panels.length < 2) {
       return
     }
 
@@ -83,37 +95,37 @@ export function FlipBoardText({ terms }: { terms: readonly [string, ...string[]]
       alive = false
       revert?.()
     }
-  }, [terms.length])
+  }, [animate, terms.length])
 
   return (
     <span
       ref={rootRef}
-      aria-label={terms[0]}
       className="border-site-border bg-site-surface text-site-accent relative mx-[0.08em] inline-grid overflow-hidden rounded-[0.18em] border align-[0.08em] font-mono text-[0.78em] leading-none font-bold tracking-[-0.04em] shadow-[0_0.12em_0.4em_rgb(0_0_0_/_0.22)] [perspective:700px]"
+      style={{ minWidth: `${longest.length}ch` }}
     >
-      {terms.map((term) => (
-        <span
-          key={`size-${term}`}
-          aria-hidden="true"
-          className="invisible col-start-1 row-start-1 whitespace-nowrap px-[0.28em] py-[0.14em]"
-        >
-          {term}
-        </span>
-      ))}
-      {terms.map((term, index) => (
-        <span
-          key={term}
-          ref={(panel) => {
-            panelRefs.current[index] = panel
-          }}
-          aria-hidden="true"
-          className={`absolute inset-0 flex items-center justify-center whitespace-nowrap [backface-visibility:hidden] ${
-            index === 0 ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          {term}
-        </span>
-      ))}
+      <span
+        className={`col-start-1 row-start-1 whitespace-nowrap px-[0.28em] py-[0.14em] ${
+          animate ? 'opacity-0' : ''
+        }`}
+      >
+        {first}
+      </span>
+      {animate
+        ? terms.map((term, index) => (
+            <span
+              key={term}
+              ref={(panel) => {
+                panelRefs.current[index] = panel
+              }}
+              aria-hidden="true"
+              className={`absolute inset-0 flex items-center justify-center whitespace-nowrap [backface-visibility:hidden] ${
+                index === 0 ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              {term}
+            </span>
+          ))
+        : null}
       <span
         aria-hidden="true"
         className="border-site-background/70 pointer-events-none absolute inset-x-0 top-1/2 z-10 border-t"

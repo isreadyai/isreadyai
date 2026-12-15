@@ -1,7 +1,8 @@
 import { allChecks } from '@isreadyai/scanner'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { Button } from '@/components/ui/button'
+import { PricingPlanLink } from '@/components/pricing-plan-link'
+import { Button, EButtonAppearance } from '@/components/ui/button'
 import { PlanIcon } from '@/components/ui/plan-icon'
 import { resolveEntitlements } from '@/lib/entitlements'
 import { EPlan } from '@/lib/plans'
@@ -203,14 +204,14 @@ export function PremiumTiers({
               key={tier}
               className={`border-site-border border-t px-4 py-4 text-center ${colClass(tier)}`}
             >
-              <Button
-                variant="secondary"
-                appearance={tier === EPlan.PRO ? 'solid' : 'outline'}
+              <PricingPlanLink
+                appearance={
+                  tier === EPlan.PRO ? EButtonAppearance.SOLID : EButtonAppearance.OUTLINE
+                }
                 href={`/checkout?plan=${tier}`}
-                className="w-full text-xs"
               >
                 {t('ctaPaid', { plan: t(tier) })}
-              </Button>
+              </PricingPlanLink>
             </div>
           ))}
 

@@ -11,6 +11,7 @@ import { SiteHeader } from '@/components/site-header'
 import { Button } from '@/components/ui/button'
 import { CHECK_CATEGORY_DOCUMENTATION } from '@/lib/check-category-docs'
 import { checkGroups } from '@/lib/checker-groups'
+import { indexablePageMetadata } from '@/lib/page-metadata'
 import { SITE_URL } from '@/lib/site'
 import { loadCorpusStats } from '@/lib/scan-corpus'
 
@@ -52,11 +53,11 @@ const renderCode = (chunks: ReactNode) => <code className="text-site-text font-m
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('checker')
-  return {
+  return indexablePageMetadata({
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: '/ai-readiness-checker' },
-  }
+    path: '/ai-readiness-checker',
+  })
 }
 
 function CheckList({ checks }: { checks: readonly ICheck[] }) {

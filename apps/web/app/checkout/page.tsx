@@ -1,9 +1,8 @@
 import { redirect } from 'next/navigation'
-import { headers, cookies } from 'next/headers'
+import { headers } from 'next/headers'
 import { CheckoutSignup } from '@/components/checkout/checkout-signup'
+import { allowedAnalyticsSessions } from '@/lib/analytics-request'
 import { startCheckout } from '@/lib/checkout'
-import { gaSessionFromCookies } from '@/lib/analytics-server'
-import { dataFastSessionFromCookies } from '@/lib/datafast-server'
 import { EPlan } from '@/lib/plans'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 
@@ -42,9 +41,7 @@ export default async function CheckoutPage({
     const host = head.get('host')
     const origin =
       host !== null ? `${head.get('x-forwarded-proto') ?? 'http'}://${host}` : undefined
-    const cookieStore = await cookies()
-    const ga = gaSessionFromCookies((name) => cookieStore.get(name)?.value)
-    const datafast = dataFastSessionFromCookies((name) => cookieStore.get(name)?.value)
+    const { ga, datafast } = await allowedAnalyticsSessions()
     const result = await startCheckout(user.id, user.email, plan, origin, ga, datafast)
     if ('updated' in result) {
       // Existing subscriber repriced in place — no Stripe URL; the webhook syncs

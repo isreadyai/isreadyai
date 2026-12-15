@@ -1289,10 +1289,10 @@
     "research": "Research",
     "checker": "AI readiness checker",
     "about": "About",
-    "cookies": "Cookie preferences"
+    "cookies": "Privacy choices"
   },
   "contact": {
-    "metaTitle": "Contact — isready.ai",
+    "metaTitle": "Contact",
     "metaDescription": "Get in touch with the isready.ai team: send feedback, report a bug, or report a fraudulent domain claim.",
     "title": "Get in touch",
     "intro": "Send us feedback or a bug report — or, if a domain that's yours has been verified by someone else, report the fraudulent claim and we'll investigate.",

@@ -30,6 +30,26 @@ describe('dataFastSessionFromCookies', () => {
     ).toBeNull()
   })
 
+  test('reads attribution cookies when analytics is allowed without a grant cookie', () => {
+    const cookies = new Map([
+      ['datafast_visitor_id', 'visitor-123'],
+      ['datafast_session_id', 'session-456'],
+    ])
+    expect(dataFastSessionFromCookies((name) => cookies.get(name), true)).toEqual({
+      visitorId: 'visitor-123',
+      sessionId: 'session-456',
+    })
+  })
+
+  test('a stored rejection wins even when the caller marks analytics allowed', () => {
+    const cookies = new Map([
+      [ANALYTICS_CONSENT_COOKIE, 'denied'],
+      ['datafast_visitor_id', 'visitor-123'],
+      ['datafast_session_id', 'session-456'],
+    ])
+    expect(dataFastSessionFromCookies((name) => cookies.get(name), true)).toBeNull()
+  })
+
   test('ignores retained attribution cookies after an opt-out', () => {
     const cookies = new Map([
       [ANALYTICS_CONSENT_COOKIE, 'denied'],

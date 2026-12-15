@@ -1,9 +1,7 @@
 import { z } from 'zod'
-import { cookies } from 'next/headers'
 import { getAuthenticatedUser } from '@/lib/auth'
+import { allowedAnalyticsSessions } from '@/lib/analytics-request'
 import { startCheckout } from '@/lib/checkout'
-import { gaSessionFromCookies } from '@/lib/analytics-server'
-import { dataFastSessionFromCookies } from '@/lib/datafast-server'
 import { EPlan } from '@/lib/plans'
 import { isStripeConfigured } from '@/lib/stripe'
 
@@ -29,9 +27,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const origin = new URL(request.url).origin
-  const cookieStore = await cookies()
-  const ga = gaSessionFromCookies((name) => cookieStore.get(name)?.value)
-  const datafast = dataFastSessionFromCookies((name) => cookieStore.get(name)?.value)
+  const { ga, datafast } = await allowedAnalyticsSessions()
   const result = await startCheckout(
     user.id,
     user.email ?? null,

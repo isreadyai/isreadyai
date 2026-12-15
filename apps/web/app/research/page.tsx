@@ -10,17 +10,18 @@ import { dayjs } from '@/lib/dayjs'
 import { textForScore } from '@/lib/grade'
 import { researchDatasetNode } from '@/lib/json-ld'
 import { topGaps } from '@/lib/research'
+import { indexablePageMetadata } from '@/lib/page-metadata'
 import { CORPUS_MIN_SITES, loadCorpusStats } from '@/lib/scan-corpus'
 
 export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('research')
-  return {
+  return indexablePageMetadata({
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: '/research' },
-  }
+    path: '/research',
+  })
 }
 
 const DATE_FORMAT = 'MMM D, YYYY'

@@ -5,13 +5,14 @@ import Link from 'next/link'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { safeNext } from '@/lib/safe-next'
 import { WelcomeConsent } from '@/components/welcome/welcome-consent'
+import { privatePageMetadata } from '@/lib/page-metadata'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('welcome')
   // Authenticated consent gate — never index it, and don't follow into the app.
-  return { title: t('title'), robots: { index: false, follow: false } }
+  return privatePageMetadata({ title: t('title'), path: '/welcome', follow: false })
 }
 
 const BULLETS = [

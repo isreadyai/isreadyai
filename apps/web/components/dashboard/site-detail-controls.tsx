@@ -14,6 +14,7 @@ import {
   verifyDomain,
   type TScanMode,
 } from '@/lib/actions/domains'
+import { trackFunnelEvent } from '@/lib/funnel'
 
 // MARK: - Website detail action bar
 //
@@ -55,6 +56,7 @@ export function SiteDetailControls({
         )
         return
       }
+      trackFunnelEvent('scan_started')
       const data = (await response.json()) as { id: string }
       // Honour the site's automatic scan depth: 'deep' auto-starts the crawl.
       const deep = scanMode === 'deep' ? '?deep=true' : ''

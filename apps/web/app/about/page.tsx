@@ -7,6 +7,7 @@ import { JsonLdScript } from '@/components/json-ld-script'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { organizationNode } from '@/lib/json-ld'
+import { indexablePageMetadata } from '@/lib/page-metadata'
 import { GITHUB_URL, SITE_URL } from '@/lib/site'
 
 const COMPANY_URL = 'https://smartsquad.io'
@@ -34,11 +35,12 @@ const renderMailLink = (chunks: ReactNode) => (
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('about')
-  return {
-    title: { absolute: t('metaTitle') },
+  return indexablePageMetadata({
+    title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: '/about' },
-  }
+    path: '/about',
+    absoluteTitle: true,
+  })
 }
 
 function Row({ label, children }: { label: string; children: ReactNode }) {

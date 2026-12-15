@@ -16,8 +16,15 @@ export interface IGaSession {
  */
 export function gaSessionFromCookies(
   read: (name: string) => string | undefined,
+  allowed?: boolean,
 ): IGaSession | null {
-  if (read(ANALYTICS_CONSENT_COOKIE) !== 'granted') {
+  const choice = read(ANALYTICS_CONSENT_COOKIE)
+  if (choice === 'denied') {
+    return null
+  }
+  // Opt-out countries may attribute without a grant cookie. Callers pass that
+  // flag. Omitted, the historical rule stands: only an explicit grant counts.
+  if (!(allowed ?? choice === 'granted')) {
     return null
   }
   const ga = read('_ga')

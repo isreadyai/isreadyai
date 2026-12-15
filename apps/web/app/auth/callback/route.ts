@@ -1,8 +1,9 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
-import { gaSessionFromCookies, sendGaEvent } from '@/lib/analytics-server'
+import { allowedAnalyticsSessions } from '@/lib/analytics-request'
+import { sendGaEvent } from '@/lib/analytics-server'
+import { sendDataFastEvent } from '@/lib/datafast-server'
 import { safeNext } from '@/lib/safe-next'
 
 // MARK: - GET /auth/callback — exchange the OAuth/magic-link code for a session
@@ -26,9 +27,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         // GA4 sign_up for brand-new accounts only (created within 10 min — the
         // callback is their first authenticated request). No-ops without consent.
         if (Date.now() - Date.parse(user.created_at) < 600_000) {
-          const cookieStore = await cookies()
-          const ga = gaSessionFromCookies((name) => cookieStore.get(name)?.value)
-          await sendGaEvent(ga, 'sign_up', { method: user.app_metadata?.provider ?? 'email' })
+          const { ga, datafast } = await allowedAnalyticsSessions()
+          const method = user.app_metadata?.provider ?? 'email'
+          await sendGaEvent(ga, 'sign_up', { method })
+          await sendDataFastEvent(datafast, 'sign_up', `${origin}/auth/callback`)
         }
         const { data: profile } = await supabase
           .from('profiles')
