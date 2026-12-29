@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Held the Stripe SDK at 23.3.0 so billing stays on API version 2026-11-18.endive.
 - Updated the web, root, and database dependency floors within the current minor lines.
 - Gated Google Analytics, DataFast, and Cloudflare Web Analytics on country consent and updated the privacy notice.
 

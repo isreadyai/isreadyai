@@ -43,7 +43,7 @@
     "react-dom": "^19.3.1",
     "sonner": "^2.0.8",
     "streamdown": "^2.8.4",
-    "stripe": "^23.4.0",
+    "stripe": "~23.3.0",
     "use-stick-to-bottom": "^1.1.6",
     "zod": "^4.6.7"
   },
