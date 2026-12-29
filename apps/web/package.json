@@ -18,7 +18,7 @@
     "@ai-sdk/anthropic": "^4.0.129",
     "@ai-sdk/google": "^4.0.149",
     "@ai-sdk/openai": "^4.0.145",
-    "@ai-sdk/react": "^4.0.217",
+    "@ai-sdk/react": "^4.0.218",
     "@ai-sdk/xai": "^5.0.70",
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
@@ -30,7 +30,7 @@
     "@supabase/supabase-js": "^2.121.0",
     "@vercel/sandbox": "^5.4.1",
     "adze": "^2.3.0",
-    "ai": "^7.1.21",
+    "ai": "^7.1.22",
     "datafast": "^3.0.19",
     "dayjs": "^1.11.23",
     "geist": "^1.10.0",
@@ -54,6 +54,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   }
 }
